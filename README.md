@@ -17,6 +17,10 @@ Reads UTF-8 SubRip files, including BOM and CRLF line endings. Reports the line 
 
 Exit codes: **0** clean or warnings only, **1** validation errors (or any warning under `--strict`), **2** input or CLI failure. JSON output contains one object per issue; it does not include subtitle dialogue. VTT and automatic rewriting are outside this prototype.
 
+## Support
+
+If this project saves you time, you can [buy me a coffee](https://buymeacoffee.com/aurorauap) to support its development.
+
 ## License
 
 [MIT](LICENSE).
