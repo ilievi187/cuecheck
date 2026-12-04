@@ -24,3 +24,28 @@ If this project saves you time, you can [buy me a coffee](https://buymeacoffee.c
 ## License
 
 [MIT](LICENSE).
+
+## Compare two tracks
+
+Use this comparison for subtitle tracks produced from the **same edit** (for
+example, Bulgarian and English). It reports timing differences, not
+translation quality or synchronization with the audio.
+
+```sh
+python3 cuecheck.py examples/compare-bg.srt --compare examples/compare-en.srt
+python3 cuecheck.py bg.srt --compare en.srt --threshold-ms 300 --json
+python3 cuecheck.py bg.srt --compare en.srt --right-offset-ms -500
+```
+
+Cue numbers in the report refer to file order. The default comparison flags
+matched start or end times differing by more than 250 ms. A positive delta
+means the second track is later. To compensate for a known fixed delay, use
+`--right-offset-ms`: a value of `-500` subtracts half a second from the second
+track for comparison only. Neither file changes.
+
+The tool heuristically matches nearby starts in order (within 1500 ms by
+default; adjust with `--match-window-ms`). Deliberately split/merged subtitles,
+dense cues, or a large uncorrected offset can produce unmatched cues or
+imperfect pairings. Comparison mode doesn't run the text or overlap checks;
+use normal single-file mode for those. Exit codes: **0** no findings, **1**
+timing findings, **2** input or argument error.
